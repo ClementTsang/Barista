@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file. The format 
 
 ---
 
-## 1.2.1 (Unreleased)
+## 1.2-1 (Unreleased)
 
 ### Features
 

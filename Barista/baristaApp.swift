@@ -155,19 +155,19 @@ struct BaristaApp: App {
 }
 
 private struct BaristaMenuBarIcon: View {
-  @Environment(\.colorScheme) private var colorScheme
-
   let isEnabled: Bool
 
   var body: some View {
-    let appearance = colorScheme == .dark ? "icon-white" : "icon-black"
-    let icon = isEnabled ? "\(appearance)-enabled" : appearance
+    Image(nsImage: Self.trayImage(named: isEnabled ? "tray-icon-enabled" : "tray-icon"))
+      .accessibilityLabel(isEnabled ? "Barista enabled" : "Barista disabled")
+  }
 
-    Image(icon)
-      .resizable()
-      .renderingMode(.original)
-      .interpolation(.high)
-      .frame(width: 18, height: 18)
+  // MenuBarExtra labels ignore SwiftUI sizing modifiers, so size the image itself.
+  private static func trayImage(named name: String) -> NSImage {
+    let image = (NSImage(named: name)?.copy() as? NSImage) ?? NSImage()
+    image.size = NSSize(width: 20, height: 20)
+    image.isTemplate = true
+    return image
   }
 }
 
