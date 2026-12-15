@@ -147,13 +147,28 @@ struct BaristaApp: App {
     MenuBarExtra {
       BaristaMenu(caffeinateController: caffeinateController)
     } label: {
-      let icon = caffeinateController.isEnabled ? "cup.and.saucer.fill" : "cup.and.saucer"
-      let image = NSImage(systemSymbolName: icon, accessibilityDescription: nil)
-      Image(nsImage: image!).bold()
+      BaristaMenuBarIcon(isEnabled: caffeinateController.isEnabled)
     }.menuBarExtraStyle(.window)
   }
 
   // TODO: Kill caffeinate on app kill
+}
+
+private struct BaristaMenuBarIcon: View {
+  @Environment(\.colorScheme) private var colorScheme
+
+  let isEnabled: Bool
+
+  var body: some View {
+    let appearance = colorScheme == .dark ? "icon-white" : "icon-black"
+    let icon = isEnabled ? "\(appearance)-enabled" : appearance
+
+    Image(icon)
+      .resizable()
+      .renderingMode(.original)
+      .interpolation(.high)
+      .frame(width: 18, height: 18)
+  }
 }
 
 struct MenuToggle: ToggleStyle {
