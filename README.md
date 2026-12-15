@@ -4,7 +4,7 @@ A small tray program for macOS to keep your device awake. A wrapper around the b
 
 Note: Barista currently does not replicate 100% of the features of `caffeinate`, though this may change in the future!
 
-<img width="662" alt="image" src="https://github.com/ClementTsang/Barista/assets/34804052/4474fc98-41b8-4f0d-8e9d-831393143923">
+<img width="383" height="291" alt="example of barista tray" src="https://github.com/user-attachments/assets/eb97011e-5536-4f9e-90b9-30c264e3ed89" />
 
 ## Usage
 
