@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ---
 
+## 1.2.1 (Unreleased)
+
+### Features
+
+- [#24](https://github.com/ClementTsang/Barista/pull/24): Update tray and app icons.
+
 ## 1.1-2 (2026-07-24)
 
 ### Internal Changes
