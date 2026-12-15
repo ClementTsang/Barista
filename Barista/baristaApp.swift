@@ -147,13 +147,28 @@ struct BaristaApp: App {
     MenuBarExtra {
       BaristaMenu(caffeinateController: caffeinateController)
     } label: {
-      let icon = caffeinateController.isEnabled ? "cup.and.saucer.fill" : "cup.and.saucer"
-      let image = NSImage(systemSymbolName: icon, accessibilityDescription: nil)
-      Image(nsImage: image!).bold()
+      BaristaMenuBarIcon(isEnabled: caffeinateController.isEnabled)
     }.menuBarExtraStyle(.window)
   }
 
   // TODO: Kill caffeinate on app kill
+}
+
+private struct BaristaMenuBarIcon: View {
+  let isEnabled: Bool
+
+  var body: some View {
+    Image(nsImage: Self.trayImage(named: isEnabled ? "tray-icon-enabled" : "tray-icon"))
+      .accessibilityLabel(isEnabled ? "Barista enabled" : "Barista disabled")
+  }
+
+  // MenuBarExtra labels ignore SwiftUI sizing modifiers, so size the image itself.
+  private static func trayImage(named name: String) -> NSImage {
+    let image = (NSImage(named: name)?.copy() as? NSImage) ?? NSImage()
+    image.size = NSSize(width: 20, height: 20)
+    image.isTemplate = true
+    return image
+  }
 }
 
 struct MenuToggle: ToggleStyle {
