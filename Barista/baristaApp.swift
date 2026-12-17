@@ -158,14 +158,22 @@ private struct BaristaMenuBarIcon: View {
   let isEnabled: Bool
 
   var body: some View {
-    Image(nsImage: Self.trayImage(named: isEnabled ? "tray-icon-enabled" : "tray-icon"))
-      .accessibilityLabel(isEnabled ? "Barista enabled" : "Barista disabled")
+    Image(
+      nsImage: Self.trayImage(
+        named: isEnabled ? "tray-icon-enabled" : "tray-icon",
+        opacity: isEnabled ? 1.0 : 0.5
+      )
+    )
+    .accessibilityLabel(isEnabled ? "Barista enabled" : "Barista disabled")
   }
 
-  // MenuBarExtra labels ignore SwiftUI sizing modifiers, so size the image itself.
-  private static func trayImage(named name: String) -> NSImage {
-    let image = (NSImage(named: name)?.copy() as? NSImage) ?? NSImage()
-    image.size = NSSize(width: 20, height: 20)
+  // MenuBarExtra labels ignore SwiftUI sizing and opacity modifiers, so bake both into the image itself.
+  private static func trayImage(named name: String, opacity: CGFloat) -> NSImage {
+    let source = NSImage(named: name) ?? NSImage()
+    let image = NSImage(size: NSSize(width: 20, height: 20), flipped: false) { rect in
+      source.draw(in: rect, from: .zero, operation: .sourceOver, fraction: opacity)
+      return true
+    }
     image.isTemplate = true
     return image
   }
