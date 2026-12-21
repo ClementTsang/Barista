@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ---
 
+## 1.3-1 (2026-12-21)
+
+### Features
+
+- [#25](https://github.com/ClementTsang/Barista/pull/25): Fade the tray icon when disabled.
+
 ## 1.2-1 (2026-12-15)
 
 ### Features
